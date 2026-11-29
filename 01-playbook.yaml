@@ -1,6 +1,31 @@
-- name: ping demo
-  hosts: localhost # target ansible server itself
-  connection: local # It will not expect credentials
-  tasks: # tasks == modules == collections
-  - name: ping localhost
-    ping:
+##- name: ping demo
+ ## hosts: localhost # target ansible server itself
+  ##connection: local # It will not expect credentials
+ ## tasks: # tasks == modules == collections
+  ##- name: ping localhost
+   ## ping:
+
+   can you write a playbook simply to print the local host name and IP address using debug module
+
+Sure! Below is a simple Ansible playbook that prints the local host name and IP address using the debug module.
+```yaml
+
+-name: Print Local Host Name and IP Address
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Get the local host name
+      command: hostname
+      register: hostname_output
+
+    - name: Get the local IP address
+      command: hostname -I
+      register: ip_output
+
+    - name: Print the local host name
+      debug:
+        msg: "Local Host Name: {{ hostname_output.stdout }}"
+
+    - name: Print the local IP address
+      debug:
+        msg: "Local IP Address: {{ ip_output.stdout }}"
